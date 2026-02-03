@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@thallesp/nestjs-better-auth": "^2.2.5",
+    "better-auth": "^1.4.18"
+  }
+}

@@ -1,0 +1,73 @@
+<div class="card flex flex-col">
+    <div class="flex justify-between items-center border-b pb-2 mb-[2vh]">
+        <div class="font-semibold text-xl">{{ title }} - {{ mode | capitalize }}</div>
+        <button pButton *ngIf="mode === 'new'" icon="pi pi-arrow-left" class="p-button-primary" (click)="onNavigateBack()"></button>
+    </div>
+
+    <form [formGroup]="form">
+        <div class="flex justify-end mb-[2vh] gap-2">
+            <button pButton type="button" label="Reset" icon="pi pi-refresh" class="p-button-primary" (click)="onReset()"></button>
+            <button pButton type="button" label="Submit" icon="pi pi-check" class="p-button-primary" (click)="onSubmit()"></button>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 mb-[2vh]">
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="firstname1" class="font-medium">Code</label>
+                <input pInputText id="firstname1" formControlName="code" type="text" class="p-inputtext w-full" readonly />
+            </div>
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="firstname" class="font-medium">First Name</label>
+                <input pInputText id="firstname" formControlName="firstName" type="text" class="p-inputtext w-full" [ngClass]="{'ng-invalid ng-dirty': form.get('firstName')?.invalid && form.get('firstName')?.touched}" />
+                <small class="p-error" *ngIf="form.get('firstName')?.invalid && form.get('firstName')?.touched">First name is required</small>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 mb-[2vh]">
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="middleInitial" class="font-medium">Middle Initial</label>
+                <input pInputText id="middleInitial" formControlName="middleInitial" type="text" class="p-inputtext w-full" maxlength="5" />
+            </div>
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="lastname" class="font-medium">Last Name</label>
+                <input pInputText id="lastname" formControlName="lastName" type="text" class="p-inputtext w-full" [ngClass]="{'ng-invalid ng-dirty': form.get('lastName')?.invalid && form.get('lastName')?.touched}" />
+                <small class="p-error" *ngIf="form.get('lastName')?.invalid && form.get('lastName')?.touched">Last name is required</small>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 mb-[2vh]">
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="email" class="font-medium">Email</label>
+                <input pInputText id="email" type="email" formControlName="email" class="p-inputtext w-full" [ngClass]="{'ng-invalid ng-dirty': form.get('email')?.invalid && form.get('email')?.touched}" />
+                <small class="p-error" *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched">Email is required</small>
+                <small class="p-error" *ngIf="form.get('email')?.hasError('email') && form.get('email')?.touched">Invalid email format</small>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="phone" class="font-medium">Phone Number</label>
+                <input pInputText id="phone" type="text" formControlName="phone" class="p-inputtext w-full" [ngClass]="{'ng-invalid ng-dirty': form.get('phone')?.invalid && form.get('phone')?.touched}" />
+                <small class="p-error" *ngIf="form.get('phone')?.hasError('pattern') && form.get('phone')?.touched">Invalid phone number format (e.g., +1234567890)</small>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-6 mb-[2vh]">
+            <div class="flex flex-col gap-2 w-full">
+                <label for="firstname2" class="font-medium">Account Level</label>
+                <p-select [options]="typeOptions" formControlName="type" optionLabel="label" optionValue="value" placeholder="Select Level" class="w-full" [ngClass]="{'ng-invalid ng-dirty': form.get('type')?.invalid && form.get('type')?.touched}"> </p-select>
+                <small class="p-error" *ngIf="form.get('type')?.invalid && form.get('type')?.touched">Account Level is required</small>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full">
+                <label for="zip" class="font-medium">Role</label>
+                <p-select [options]="roleModel" formControlName="userrole" optionLabel="label" optionValue="value" placeholder="Select Role" class="w-full"> </p-select>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2 mb-[2vh]">
+            <label class="font-medium">Profile Picture</label>
+            <div class="flex items-center gap-4">
+                <img src="assets/default.png" alt="Profile Picture" class="w-24 h-24 rounded-full border border-gray-300 object-cover" onerror="this.src='https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png'"/>
+                <span class="text-gray-500 italic">Default profile picture will be assigned to new accounts.</span>
+            </div>
+        </div>
+    </form>
+</div>
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="bottom-center"></p-toast>

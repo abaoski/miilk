@@ -1,0 +1,92 @@
+<div class="card">
+    <div class="text-3xl font-bold mb-4">Admin Dashboard</div>
+    
+    <p-tabView>
+        <!-- User Management Tab -->
+        <p-tabPanel header="User Management" leftIcon="pi pi-users">
+            <div class="flex flex-col">
+                <div class="flex justify-between items-center border-b pb-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="p-input-icon-left">
+                            <i class="pi pi-search"></i>
+                            <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')" placeholder="Search by Role/Name..." />
+                        </span>
+                    </div>
+                    <button pButton label="New User" icon="pi pi-plus" class="p-button-primary" (click)="onCreateUser()"></button>
+                </div>
+
+                <div *ngIf="fetching">
+                    <p-progressBar mode="indeterminate" class="w-full h-1"></p-progressBar>
+                </div>
+
+                <div class="table-container mt-2">
+                    <p-table #dt [value]="users" [globalFilterFields]="['name', 'userrole.name', 'username', 'status']" [rows]="10" [paginator]="true" [rowsPerPageOptions]="[10, 25, 50]" styleClass="p-datatable-gridlines">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th pSortableColumn="code">Code <p-sortIcon field="code"></p-sortIcon></th>
+                                <th pSortableColumn="name">Name <p-sortIcon field="name"></p-sortIcon></th>
+                                <th pSortableColumn="username">Username <p-sortIcon field="username"></p-sortIcon></th>
+                                <th pSortableColumn="userrole.name">Role <p-sortIcon field="userrole.name"></p-sortIcon></th>
+                                <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+                                <th>Actions</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-user>
+                            <tr>
+                                <td>{{ user.code }}</td>
+                                <td>{{ user.name }}</td>
+                                <td>{{ user.username }}</td>
+                                <td>{{ user.userrole?.name || 'N/A' }}</td>
+                                <td>
+                                    <p-tag [value]="user.status" [severity]="getSeverity(user.status)"></p-tag>
+                                </td>
+                                <td>
+                                    <button pButton icon="pi pi-user-edit" class="p-button-rounded p-button-success mr-2" pTooltip="Edit User" (click)="onEdit(user)"></button>
+                                    <button pButton icon="pi pi-ban" class="p-button-rounded p-button-danger" pTooltip="Deactivate User" (click)="onDeactivate(user)"></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="6" class="text-center">No users found.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+        </p-tabPanel>
+
+        <!-- Activity Logs Tab -->
+        <p-tabPanel header="Activity Logs" leftIcon="pi pi-history">
+            <div class="card">
+                <p-table [value]="activityLogs" [paginator]="true" [rows]="10" styleClass="p-datatable-striped">
+                    <ng-template pTemplate="header">
+                        <tr>
+                            <th pSortableColumn="timestamp">Timestamp <p-sortIcon field="timestamp"></p-sortIcon></th>
+                            <th pSortableColumn="user">Admin/User <p-sortIcon field="user"></p-sortIcon></th>
+                            <th pSortableColumn="action">Action <p-sortIcon field="action"></p-sortIcon></th>
+                            <th pSortableColumn="target">Target <p-sortIcon field="target"></p-sortIcon></th>
+                            <th>Details</th>
+                        </tr>
+                    </ng-template>
+                    <ng-template pTemplate="body" let-log>
+                        <tr>
+                            <td>{{ log.timestamp | date:'medium' }}</td>
+                            <td>{{ log.user }}</td>
+                            <td>
+                                <span [ngClass]="{'text-green-600': log.action.includes('Create'), 'text-blue-600': log.action.includes('Update'), 'text-red-600': log.action.includes('Deactivate')}">
+                                    {{ log.action }}
+                                </span>
+                            </td>
+                            <td>{{ log.target }}</td>
+                            <td>{{ log.details }}</td>
+                        </tr>
+                    </ng-template>
+                </p-table>
+            </div>
+        </p-tabPanel>
+    </p-tabView>
+</div>
+
+<p-confirmDialog></p-confirmDialog>
+<p-toast position="bottom-right"></p-toast>

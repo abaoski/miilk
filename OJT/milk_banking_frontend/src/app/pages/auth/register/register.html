@@ -1,0 +1,304 @@
+<p-toast></p-toast>
+<app-floating-configurator />
+<div class="bg-surface-50 dark:bg-surface-950 flex items-center justify-center min-h-screen min-w-[100vw] overflow-hidden">
+    <div class="flex flex-col items-center justify-center">
+        <div class="w-full bg-surface-0 dark:bg-surface-900 py-20 px-8 sm:px-20" style="border-radius: 20px">
+            <!-- Step indicator -->
+            <div class="flex items-center justify-center mb-6 text-sm font-medium text-muted-color gap-4">
+                <div class="flex items-center gap-2">
+                    <span
+                        class="w-6 h-6 flex items-center justify-center rounded-full"
+                        [ngClass]="step === 1 ? 'bg-primary text-surface-0' : 'bg-surface-200 text-surface-700 dark:bg-surface-800 dark:text-surface-0'"
+                    >
+                        1
+                    </span>
+                    <span [ngClass]="step >= 1 ? 'text-primary font-semibold' : ''">Account Creation</span>
+                </div>
+                <div class="flex-1 h-px bg-surface-200 dark:bg-surface-800 mx-2"></div>
+                <div class="flex items-center gap-2">
+                    <span
+                        class="w-6 h-6 flex items-center justify-center rounded-full"
+                        [ngClass]="step === 2 ? 'bg-primary text-surface-0' : 'bg-surface-200 text-surface-700 dark:bg-surface-800 dark:text-surface-0'"
+                    >
+                        2
+                    </span>
+                    <span [ngClass]="step === 2 ? 'text-primary font-semibold' : ''">Basic Details</span>
+                </div>
+                <div class="flex-1 h-px bg-surface-200 dark:bg-surface-800 mx-2"></div>
+                <div class="flex items-center gap-2 opacity-70">
+                    <span class="w-6 h-6 flex items-center justify-center rounded-full bg-surface-200 text-surface-700 dark:bg-surface-800 dark:text-surface-0">
+                        3
+                    </span>
+                    <span>Verification</span>
+                </div>
+            </div>
+
+            <div class="text-center mb-8" *ngIf="step === 1">
+                <div class="text-surface-900 dark:text-surface-0 text-3xl font-medium mb-2">Create Account</div>
+                <span class="text-muted-color font-medium">Join Kalinga and start your journey of care and connection.</span>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="onRegister()">
+                <!-- Step 1: Account Creation -->
+                <ng-container *ngIf="step === 1">
+                    <div class="mb-4">
+                        <label for="username" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Username*</label>
+                        <input
+                            pInputText
+                            id="username"
+                            type="text"
+                            placeholder="Enter your full name"
+                            class="w-full md:w-[30rem]"
+                            formControlName="username"
+                        />
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="email" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Email Address*</label>
+                        <input
+                            pInputText
+                            id="email"
+                            type="email"
+                            placeholder="Enter your email address"
+                            class="w-full"
+                            formControlName="email"
+                        />
+                    </div>
+
+                    <div class="mb-8">
+                        <label for="password" class="block text-surface-900 dark:text-surface-0 font-medium text-xl mb-2">Password*</label>
+                        <p-password
+                            id="password"
+                            formControlName="password"
+                            placeholder="Enter your password"
+                            [toggleMask]="true"
+                            [fluid]="true"
+                            [feedback]="true"
+                        ></p-password>
+                        <p class="mt-2 text-sm text-muted-color">At least 8 characters.</p>
+                    </div>
+
+                    <p-button label="Next" styleClass="w-full" type="submit" [loading]="loading"></p-button>
+                </ng-container>
+
+                <!-- Step 2: Basic Details -->
+                <ng-container *ngIf="step === 2">
+                    <div class="text-left mb-6">
+                        <div class="text-surface-900 dark:text-surface-0 text-2xl font-medium mb-2">Basic Details</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div>
+                            <label for="firstName" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">First Name</label>
+                            <input
+                                pInputText
+                                id="firstName"
+                                type="text"
+                                placeholder="Enter first name"
+                                class="w-full"
+                                formControlName="firstName"
+                            />
+                        </div>
+                        <div>
+                            <label for="lastName" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Last Name</label>
+                            <input
+                                pInputText
+                                id="lastName"
+                                type="text"
+                                placeholder="Enter last name"
+                                class="w-full"
+                                formControlName="lastName"
+                            />
+                        </div>
+                        <div>
+                            <label for="middleInitial" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Middle Initial</label>
+                            <input
+                                pInputText
+                                id="middleInitial"
+                                type="text"
+                                placeholder="M"
+                                maxlength="1"
+                                class="w-full"
+                                formControlName="middleInitial"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="age" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Age</label>
+                            <input
+                                pInputText
+                                id="age"
+                                type="text"
+                                placeholder="e.g. 25 years old"
+                                class="w-full"
+                                formControlName="age"
+                            />
+                        </div>
+                        <div>
+                            <label for="sex" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Sex</label>
+                            <p-dropdown
+                                id="sex"
+                                [options]="sexOptions"
+                                formControlName="sex"
+                                optionLabel="label"
+                                optionValue="value"
+                                placeholder="Select sex"
+                                class="w-full"
+                            >
+                            </p-dropdown>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="phoneNumber" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Contact Number*</label>
+                            <input
+                                pInputText
+                                id="phoneNumber"
+                                type="text"
+                                placeholder="09XX XXX XXXX"
+                                class="w-full"
+                                formControlName="phoneNumber"
+                            />
+                        </div>
+                        <div>
+                            <label for="dateOfBirth" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Date of Birth</label>
+                            <input
+                                pInputText
+                                id="dateOfBirth"
+                                type="date"
+                                placeholder="MM/DD/YYYY"
+                                class="w-full"
+                                formControlName="dateOfBirth"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="country" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Country</label>
+                        <p-dropdown
+                            id="country"
+                            [options]="countryOptions"
+                            formControlName="country"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Select country"
+                            class="w-full"
+                            [readonly]="true"
+                        >
+                        </p-dropdown>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="region" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Region</label>
+                            <p-dropdown
+                                id="region"
+                                [options]="regionOptions"
+                                formControlName="region"
+                                optionLabel="label"
+                                optionValue="value"
+                                placeholder="Select region"
+                                class="w-full"
+                                (onChange)="onRegionChange($event)"
+                            >
+                            </p-dropdown>
+                        </div>
+                        <div>
+                            <label for="province" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Province</label>
+                            <p-dropdown
+                                id="province"
+                                [options]="provinceOptions"
+                                formControlName="province"
+                                optionLabel="label"
+                                optionValue="value"
+                                placeholder="Select province"
+                                class="w-full"
+                                (onChange)="onProvinceChange($event)"
+                            >
+                            </p-dropdown>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="city" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">City / Municipality</label>
+                        <p-dropdown
+                            id="city"
+                            [options]="cityOptions"
+                            formControlName="city"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="Select city / municipality"
+                            class="w-full"
+                            (onChange)="onCityChange($event)"
+                        >
+                        </p-dropdown>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="barangay" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Barangay</label>
+                            <p-dropdown
+                                id="barangay"
+                                [options]="barangayOptions"
+                                formControlName="barangay"
+                                optionLabel="label"
+                                optionValue="value"
+                                placeholder="Select barangay"
+                                class="w-full"
+                            >
+                            </p-dropdown>
+                        </div>
+                        <div>
+                            <label for="postalCode" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Postal Code</label>
+                            <input
+                                pInputText
+                                id="postalCode"
+                                type="text"
+                                placeholder="6000"
+                                class="w-full"
+                                formControlName="postalCode"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="completeAddress" class="block text-surface-900 dark:text-surface-0 text-xl font-medium mb-2">Complete Address</label>
+                        <input
+                            pInputText
+                            id="completeAddress"
+                            type="text"
+                            placeholder="House/Unit Number, Street, Barangay"
+                            class="w-full"
+                            formControlName="completeAddress"
+                        />
+                    </div>
+
+                    <div class="mb-6 flex items-center gap-2">
+                        <input type="checkbox" id="acceptTerms" formControlName="acceptTerms" class="w-4 h-4" />
+                        <label for="acceptTerms" class="text-surface-900 dark:text-surface-0 text-sm">
+                            By creating an account, you agree to our
+                            <span class="text-primary cursor-pointer font-medium">Terms &amp; Conditions</span>.
+                        </label>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <p-button label="Back" styleClass="w-full p-button-outlined" type="button" (click)="step = 1" [disabled]="loading"></p-button>
+                        <p-button label="Create Account" styleClass="w-full" type="submit" [loading]="loading"></p-button>
+                    </div>
+                </ng-container>
+            </form>
+
+            <div class="mt-6 text-center">
+                <span class="text-muted-color">Already have an account? </span>
+                <a routerLink="/auth/login" class="font-medium no-underline ml-2 text-primary cursor-pointer">Login here</a>
+            </div>
+
+            <div *ngIf="loading" class="mt-4">
+                <p-progressBar mode="indeterminate" class="w-full h-1 rounded-full"></p-progressBar>
+            </div>
+        </div>
+    </div>
+</div>
